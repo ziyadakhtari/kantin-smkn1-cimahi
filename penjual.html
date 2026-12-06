@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090A10">
+  <link rel="icon" href="aset/favicon.svg" type="image/svg+xml">
+  <meta name="robots" content="noindex">
+  <title>Dashboard penjual | Kantin SMK Negeri 1 Cimahi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tema.css">
+  <link rel="stylesheet" href="css/komponen.css">
+  <link rel="stylesheet" href="css/halaman.css">
+</head>
+<body class="memeriksa latar-dashboard" data-peran="penjual">
+  <a class="lewati" href="#isi">Lewati ke isi halaman</a>
+  <header class="header header-statis">
+    <div class="wadah header-isi">
+      <a class="merek" href="penjual.html" aria-label="Dashboard penjual">
+        <span class="logo-slot" aria-hidden="true">
+          <img src="aset/logo-smkn1-cimahi.png" alt="" width="46" height="46" onload="this.parentNode.classList.add('ada-logo')" onerror="this.remove()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>
+        </span>
+        <span class="merek-teks">
+          <strong>Kantin SMKN 1 Cimahi</strong>
+          <span>Pesan online, ambil di kantin</span>
+        </span>
+      </a>
+      <div class="header-pengguna">
+        <span class="badge badge-batal" id="badge-status-kantin">Memuat...</span>
+        <span data-nama-pengguna></span>
+        <button class="tombol tombol-garis tombol-kecil" type="button" data-keluar>Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="isi" tabindex="-1">
+    <div class="wadah dashboard-kepala">
+      <h1>Dashboard penjual</h1>
+      <p class="pengantar" data-sapa>Kelola menu dan pesanan kantinmu.</p>
+    </div>
+
+    <div class="wadah">
+      <div class="banner-password" id="banner-password" role="status" hidden>
+        <p><strong>Kamu masuk dengan kode.</strong> Atur password baru supaya lain kali bisa masuk seperti biasa.</p>
+        <div class="banner-password-aksi">
+          <a class="tombol tombol-utama tombol-kecil" href="#keamanan" id="banner-atur">Atur password</a>
+          <button class="tombol tombol-garis tombol-kecil" type="button" id="banner-nanti">Nanti saja</button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="tab-nav" data-tab-nav aria-label="Bagian dashboard">
+      <ul>
+      <li><a href="#pesanan-masuk" aria-current="true">Pesanan Masuk <span class="badge-angka" id="badge-pesanan-masuk" hidden>0</span></a></li>
+      <li><a href="#kelola-menu" aria-current="false">Kelola Menu</a></li>
+      <li><a href="#laporan" aria-current="false">Laporan Penjualan</a></li>
+      <li><a href="#profil-kantin" aria-current="false">Profil Kantin</a></li>
+      <li><a href="#keamanan" aria-current="false">Keamanan</a></li>
+      </ul>
+    </nav>
+
+    <section class="bagian-dashboard bagian-tab" id="pesanan-masuk">
+      <div class="wadah">
+        <div class="kepala-bagian">
+          <h2 data-judul>Pesanan Masuk</h2>
+          <div class="alat-notif">
+            <button class="tombol tombol-garis tombol-kecil" type="button" id="tombol-suara" aria-pressed="true">Suara: hidup</button>
+            <button class="tombol tombol-garis tombol-kecil" type="button" id="tombol-coba-suara">Coba suara</button>
+            <button class="tombol tombol-garis tombol-kecil" type="button" id="tombol-notif-layar" hidden>Aktifkan notifikasi layar</button>
+          </div>
+        </div>
+        <p class="kecil ket-suara" id="ket-suara"></p>
+        <div id="pesan-pesanan-masuk" class="pesan" role="alert" hidden></div>
+
+        <div class="kelompok-pesanan kelompok-baru" id="kelompok-baru">
+          <h3 class="sub-judul">Baru <span class="penghitung-kelompok" id="hitung-baru">0</span></h3>
+          <div id="daftar-baru"><div class="skeleton" style="height: 160px; max-width: 420px;" aria-hidden="true"></div></div>
+        </div>
+        <div class="kelompok-pesanan">
+          <h3 class="sub-judul">Sedang diproses <span class="penghitung-kelompok" id="hitung-diproses">0</span></h3>
+          <div id="daftar-diproses"></div>
+        </div>
+        <div class="kelompok-pesanan">
+          <h3 class="sub-judul">Siap diambil <span class="penghitung-kelompok" id="hitung-siap">0</span></h3>
+          <div id="daftar-siap"></div>
+        </div>
+        <div class="kelompok-pesanan kelompok-selesai">
+          <h3 class="sub-judul">Selesai atau dibatalkan hari ini <span class="penghitung-kelompok" id="hitung-selesai">0</span></h3>
+          <div id="daftar-selesai"></div>
+        </div>
+      </div>
+    </section>
+    <section class="bagian-dashboard bagian-tab" id="kelola-menu">
+      <div class="wadah">
+        <div class="kepala-bagian">
+          <h2 data-judul>Kelola Menu</h2>
+          <button class="tombol tombol-utama" type="button" id="tombol-tambah-menu">Tambah menu</button>
+        </div>
+        <div id="pesan-menu" class="pesan" role="status" hidden></div>
+
+        <form class="panel form-menu" id="form-menu" hidden novalidate>
+          <h3 id="judul-form-menu">Tambah menu</h3>
+          <div id="pesan-form-menu" class="pesan" role="alert" hidden></div>
+
+          <div class="kolom">
+            <label for="menu-nama">Nama menu</label>
+            <input class="isian" id="menu-nama" type="text" maxlength="80" placeholder="Contoh: Nasi goreng" autocomplete="off">
+          </div>
+          <div class="kolom">
+            <label for="menu-deskripsi">Deskripsi (boleh kosong)</label>
+            <textarea class="isian" id="menu-deskripsi" maxlength="200" placeholder="Contoh: Nasi goreng dengan telur dan kerupuk"></textarea>
+          </div>
+          <div class="baris-dua">
+            <div class="kolom">
+              <label for="menu-harga">Harga (Rp)</label>
+              <input class="isian" id="menu-harga" type="number" inputmode="numeric" min="0" step="1" placeholder="10000">
+            </div>
+            <div class="kolom">
+              <label for="menu-stok">Stok (kosongkan jika tidak dibatasi)</label>
+              <input class="isian" id="menu-stok" type="number" inputmode="numeric" min="0" step="1" placeholder="Tidak dibatasi">
+            </div>
+          </div>
+          <div class="kolom">
+            <fieldset class="pilihan">
+              <legend>Kategori</legend>
+              <label><input type="radio" name="kategori" value="makanan_berat" checked><span>Makanan berat</span></label>
+              <label><input type="radio" name="kategori" value="jajanan"><span>Jajanan</span></label>
+              <label><input type="radio" name="kategori" value="minuman"><span>Minuman</span></label>
+            </fieldset>
+          </div>
+          <div class="kolom">
+            <label for="berkas-foto">Foto menu (JPG, PNG, atau WebP)</label>
+            <input class="isian" id="berkas-foto" type="file" accept="image/jpeg,image/png,image/webp">
+            <div class="pratinjau" id="pratinjau-foto" hidden>
+              <img alt="Pratinjau foto menu">
+            </div>
+            <button class="tombol tombol-garis tombol-kecil" type="button" id="tombol-hapus-foto" hidden>Hapus foto</button>
+          </div>
+
+          <div class="baris-aksi baris-aksi-kiri">
+            <button class="tombol tombol-utama" type="submit" id="tombol-simpan-menu">Simpan menu</button>
+            <button class="tombol tombol-garis" type="button" id="tombol-batal-menu">Batal</button>
+          </div>
+        </form>
+
+        <div class="alat" role="group" aria-label="Saring menu menurut kategori">
+          <button class="pil" type="button" data-filter-kategori="semua" aria-pressed="true">Semua</button>
+          <button class="pil" type="button" data-filter-kategori="makanan_berat" aria-pressed="false">Makanan berat</button>
+          <button class="pil" type="button" data-filter-kategori="jajanan" aria-pressed="false">Jajanan</button>
+          <button class="pil" type="button" data-filter-kategori="minuman" aria-pressed="false">Minuman</button>
+        </div>
+
+        <div id="daftar-menu">
+          <div class="skeleton" style="height: 240px;" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+    <section class="bagian-dashboard bagian-tab" id="laporan">
+      <div class="wadah">
+        <div class="kepala-bagian">
+          <h2 data-judul>Laporan Penjualan</h2>
+          <button class="tombol tombol-garis tombol-kecil" type="button" id="tombol-segarkan-laporan">Muat ulang</button>
+        </div>
+        <p class="kecil">Pendapatan dihitung dari pesanan yang sudah berstatus Selesai.</p>
+        <div id="pesan-laporan" class="pesan" role="alert" hidden></div>
+
+        <div class="alat" role="group" aria-label="Pilih rentang laporan">
+          <button class="pil" type="button" data-rentang="hari-ini" aria-pressed="true">Hari ini</button>
+          <button class="pil" type="button" data-rentang="7-hari" aria-pressed="false">7 hari terakhir</button>
+          <button class="pil" type="button" data-rentang="30-hari" aria-pressed="false">30 hari terakhir</button>
+          <button class="pil" type="button" data-rentang="tanggal" aria-pressed="false">Pilih tanggal</button>
+        </div>
+        <form class="form-rentang" id="form-rentang" hidden>
+          <div class="kolom">
+            <label for="lap-dari">Dari tanggal</label>
+            <input class="isian" id="lap-dari" type="date" required>
+          </div>
+          <div class="kolom">
+            <label for="lap-sampai">Sampai tanggal</label>
+            <input class="isian" id="lap-sampai" type="date" required>
+          </div>
+          <button class="tombol tombol-utama" type="submit">Tampilkan</button>
+        </form>
+        <p class="kecil" id="rentang-teks"></p>
+
+        <div id="isi-laporan">
+          <div class="skeleton" style="height: 120px;" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+    <section class="bagian-dashboard bagian-tab" id="profil-kantin">
+      <div class="wadah">
+        <h2 data-judul>Profil Kantin</h2>
+        <div id="pesan-profil" class="pesan" role="status" hidden></div>
+
+        <div class="panel status-kantin">
+          <div>
+            <p class="status-judul" id="teks-status">Memuat status...</p>
+            <p class="kecil" id="teks-status-ket"></p>
+          </div>
+          <button class="tombol tombol-utama" type="button" id="tombol-buka-tutup" disabled>Buka kantin</button>
+        </div>
+
+        <form class="panel" id="form-profil">
+          <h3>Data kantin</h3>
+          <div class="kolom">
+            <label for="profil-nama">Nama kantin</label>
+            <input class="isian" id="profil-nama" type="text" maxlength="80" autocomplete="off">
+          </div>
+          <div class="kolom">
+            <label for="profil-deskripsi">Deskripsi (boleh kosong)</label>
+            <textarea class="isian" id="profil-deskripsi" maxlength="300" placeholder="Contoh: Menjual makanan berat dan minuman dingin."></textarea>
+          </div>
+          <button class="tombol tombol-utama" type="submit">Simpan profil</button>
+        </form>
+
+        <div class="panel">
+          <h3>QRIS pembayaran</h3>
+          <p class="kecil" id="ket-qris"></p>
+          <div class="pratinjau pratinjau-qris" id="pratinjau-qris" hidden>
+            <img alt="QRIS kantin">
+          </div>
+          <div class="kolom">
+            <label for="berkas-qris">Unggah gambar QRIS (JPG, PNG, atau WebP)</label>
+            <input class="isian" id="berkas-qris" type="file" accept="image/jpeg,image/png,image/webp">
+          </div>
+          <div id="tombol-hapus-qris-tempat"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bagian-dashboard bagian-tab" id="keamanan">
+      <div class="wadah">
+        <h2 data-judul>Keamanan akun</h2>
+        <div id="pesan-keamanan" class="pesan" role="status" hidden></div>
+        <form class="panel form-keamanan" id="form-ganti-password" novalidate>
+          <h3>Ganti password</h3>
+          <p class="kecil">Kamu tidak perlu mengetik password yang lama.</p>
+          <div class="kolom">
+            <label for="pw-baru">Password baru</label>
+            <div class="isian-gabung">
+              <input class="isian" id="pw-baru" name="password" type="password" autocomplete="new-password" minlength="8" required>
+              <button class="tombol-teks" type="button" data-lihat-password="pw-baru" aria-pressed="false">Tampilkan</button>
+            </div>
+            <p class="bantuan">Minimal 8 karakter.</p>
+          </div>
+          <div class="kolom">
+            <label for="pw-ulang">Ulangi password baru</label>
+            <input class="isian" id="pw-ulang" name="ulangi" type="password" autocomplete="new-password" minlength="8" required>
+          </div>
+          <button class="tombol tombol-utama" type="submit">Simpan password baru</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- Banner pesanan baru: muncul hanya saat bagian Pesanan Masuk tidak terlihat -->
+  <div class="banner-pesanan" id="banner-pesanan-baru" role="status" aria-live="polite" hidden>
+    <span id="teks-banner"></span>
+    <button class="tombol tombol-utama tombol-kecil" type="button" id="tombol-lihat-pesanan">Lihat pesanan</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard-umum.js"></script>
+  <script src="js/ganti-password.js"></script>
+  <script src="js/animasi.js"></script>
+  <script src="js/scrollspy.js"></script>
+  <script src="js/alat.js"></script>
+  <script src="js/penjual.js"></script>
+  <script src="js/pesanan-penjual.js"></script>
+  <script src="js/laporan.js"></script>
+</body>
+</html>
