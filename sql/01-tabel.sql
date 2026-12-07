@@ -72,8 +72,8 @@ create trigger menu_sinkron_habis
 -- 4. PESANAN
 create table if not exists public.pesanan (
   id                uuid primary key default gen_random_uuid(),
-  pembeli_id        uuid not null references public.profil(id),
-  kantin_id         uuid not null references public.kantin(id),
+  pembeli_id        uuid references public.profil(id) on delete set null,
+  kantin_id         uuid not null references public.kantin(id) on delete cascade,
   tanggal           date not null default ((now() at time zone 'Asia/Jakarta')::date),
   nomor_antrean     integer not null,
   status            text not null default 'diterima'
