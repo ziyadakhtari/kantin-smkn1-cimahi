@@ -91,6 +91,7 @@
     var t = (g && g.message) || '';
     if (t.toLowerCase().indexOf('failed to fetch') > -1) return 'Tidak bisa terhubung ke server. Periksa koneksi internetmu.';
     if (t.toLowerCase().indexOf('hanya pengelola') > -1) return 'Aksi ini hanya untuk pengelola.';
+    if (t.toLowerCase().indexOf('hapus_akun') > -1 && t.toLowerCase().indexOf('function') > -1) return 'Fitur hapus akun belum dipasang. Jalankan sql/09-hapus-akun.sql di Supabase.';
     return 'Terjadi masalah: ' + t;
   }
 
@@ -169,6 +170,15 @@
       pesan(idPesan, teksBerhasil, 'sukses');
       return Promise.all([muatAkun(), muatRingkasan()]);
     }).catch(function (g) { pesan(idPesan, galatRamah(g)); });
+  }
+
+  function hapusAkun(a) {
+    pesan('pesan-akun', '');
+    return db.rpc('hapus_akun', { p_user_id: a.id }).then(function (h) {
+      if (h.error) { pesan('pesan-akun', galatRamah(h.error)); return; }
+      pesan('pesan-akun', 'Akun ' + a.nama + ' dihapus. Emailnya bisa dipakai mendaftar lagi.', 'sukses');
+      return Promise.all([muatAkun(), muatRingkasan()]);
+    }).catch(function (g) { pesan('pesan-akun', galatRamah(g)); });
   }
 
   /* ---------- Persetujuan penjual ---------- */
@@ -270,6 +280,10 @@
       } else {
         aksi.appendChild(buat('p', 'kecil', 'Atur di Persetujuan Penjual.'));
       }
+      aksi.appendChild(tombolKonfirmasi('Hapus akun', 'Yakin hapus?', function (b) {
+        b.disabled = true;
+        hapusAkun(a);
+      }));
       baris.appendChild(aksi);
       wadah.appendChild(baris);
     });
